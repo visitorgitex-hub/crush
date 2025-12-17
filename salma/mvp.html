@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salma | The Muse</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@200;300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            display: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            gold: {
+              300: '#E5C15D',
+              400: '#D4AF37',
+              500: '#C5A028',
+              600: '#B08D1E',
+              900: '#4A3B0F',
+            },
+            obsidian: {
+              950: '#030303',
+              900: '#080808',
+              800: '#121212',
+            }
+          },
+          letterSpacing: {
+            'widest': '0.15em',
+            'super-wide': '0.25em',
+          },
+          height: {
+            'screen-dvh': '100dvh',
+          },
+          cursor: {
+            none: 'none',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #030303;
+      color: #f3f3f3;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+
+    .glass-nav {
+      background: rgba(3, 3, 3, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .text-outline {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+      color: transparent;
+      transition: all 0.5s ease;
+    }
+
+    .group:hover .text-outline {
+      -webkit-text-stroke: 1px #D4AF37;
+      color: rgba(212, 175, 55, 0.1);
+    }
+
+    .reveal-image {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .reveal-image.visible {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Custom Cursor */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #D4AF37;
+    }
+
+    .cursor-outline {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .mouse-hover .cursor-dot {
+      transform: scale(3);
+      background-color: transparent;
+      border: 1px solid #D4AF37;
+    }
+
+    .mouse-hover .cursor-outline {
+      transform: scale(0.5);
+      border-color: transparent;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease-out;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold-400/30 selection:text-white cursor-none">
+
+  <!-- Custom Cursor -->
+  <div
+    class="cursor-dot fixed pointer-events-none rounded-full z-[100] transition-transform duration-200 hidden md:block top-0 left-0 -translate-x-1/2 -translate-y-1/2">
+  </div>
+  <div
+    class="cursor-outline fixed pointer-events-none rounded-full z-[99] transition-transform duration-300 ease-out hidden md:block top-0 left-0 -translate-x-1/2 -translate-y-1/2">
+  </div>
+
+  <!-- Navigation -->
+  <nav
+    class="fixed w-full z-50 top-0 transition-all duration-300 py-6 px-8 flex justify-between items-center glass-nav">
+    <div class="text-xl font-display font-medium tracking-super-wide text-white">SALMA.D</div>
+    <div class="hidden md:flex space-x-12 text-xs tracking-super-wide uppercase text-white/70">
+      <a href="#about" class="hover:text-gold-400 transition-colors duration-300 nav-link">About</a>
+      <a href="#works" class="hover:text-gold-400 transition-colors duration-300 nav-link">Works</a>
+      <a href="#journal" class="hover:text-gold-400 transition-colors duration-300 nav-link">Journal</a>
+      <a href="#contact" class="hover:text-gold-400 transition-colors duration-300 nav-link">Contact</a>
+    </div>
+    <!-- Mobile Menu Button (Hamburger) -->
+    <button class="md:hidden text-white nav-link group space-y-2">
+      <div class="w-8 h-px bg-white group-hover:bg-gold-400 transition-colors"></div>
+      <div class="w-6 h-px bg-white ml-auto group-hover:bg-gold-400 transition-colors"></div>
+    </button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="min-h-screen relative flex items-center justify-center overflow-hidden">
+    <!-- Background Gradient -->
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950 via-obsidian-900 to-obsidian-950 z-0"></div>
+
+    <!-- Main Content Grid -->
+    <div class="container mx-auto px-6 relative z-10 w-full mb-10 md:mb-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center h-full pt-20">
+
+        <!-- Text Column -->
+        <div class="lg:col-span-5 order-2 lg:order-1 relative">
+          <div class="absolute -left-10 lg:-left-20 top-0 w-px h-32 bg-gradient-to-b from-gold-400 to-transparent">
+          </div>
+
+          <h2 class="text-gold-400 tracking-super-wide uppercase text-xs mb-8 fade-up delay-100">The Portfolio</h2>
+          <h1 class="text-6xl md:text-8xl font-display font-light mb-8 leading-[0.85] text-white fade-up delay-200">
+            Artistry <br />
+            <span class="italic text-white/50 font-serif">Redefined</span>
+          </h1>
+
+          <p
+            class="text-lg text-gray-400 font-light max-w-sm leading-relaxed mb-12 fade-up delay-300 border-l border-white/10 pl-6">
+            Exploring the delicate balance between classical depth and modern sophistication. A revolution in
+            expression.
+          </p>
+
+          <a href="#works" class="inline-flex items-center space-x-4 group fade-up delay-500 nav-link">
+            <span
+              class="w-12 h-px bg-white/30 group-hover:w-20 group-hover:bg-gold-400 transition-all duration-300"></span>
+            <span
+              class="text-xs uppercase tracking-super-wide text-white group-hover:text-gold-400 transition-colors">Explore
+              Works</span>
+          </a>
+        </div>
+
+        <!-- Image Column -->
+        <div class="lg:col-span-7 order-1 lg:order-2 relative group">
+          <div
+            class="absolute inset-0 z-20 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent lg:hidden">
+          </div>
+
+          <!-- Main visual with integrated caption -->
+          <div class="w-full relative reveal-image">
+            <!-- Image -->
+            <img src="dm.jpeg" alt="Salma Derkaoui"
+              class="w-full h-auto object-cover shadow-2xl shadow-gold-900/10 rounded-sm" />
+
+            <!-- Decorative Elements -->
+            <div
+              class="absolute -bottom-10 -right-10 w-40 h-40 border border-gold-400/20 rounded-full hidden lg:block animate-spin-slow"
+              style="animation-duration: 20s;"></div>
+
+            <!-- Caption: Absolute but positioned to avoid face (bottom right) -->
+            <div
+              class="absolute bottom-6 right-6 z-30 bg-black/40 backdrop-blur-md p-4 border border-white/10 rounded-sm fade-up delay-700 max-w-[200px] text-right">
+              <p class="font-serif italic text-lg text-white mb-2 leading-tight">"Elegance is an attitude"</p>
+              <div class="flex items-center justify-end space-x-2">
+                <div class="h-px w-8 bg-gold-400"></div>
+                <p class="text-[9px] uppercase tracking-widest text-gold-400">Salma Derkaoui</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Artist Statement -->
+  <section id="about" class="py-32 bg-obsidian-950 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-gold-400/5 blur-[100px] pointer-events-none"></div>
+
+    <div class="container mx-auto px-6 relative z-10">
+      <div class="flex flex-col lg:flex-row gap-20">
+        <div class="lg:w-1/3">
+          <h2 class="text-6xl font-display text-white mb-6">The <span class="italic text-gold-400">Muse</span></h2>
+          <div class="w-full h-px bg-white/10 mb-8"></div>
+          <p class="text-gray-400 font-light leading-loose text-justify">
+            I am a storyteller weaving narratives through voice, text, and performance. My work is an exploration of the
+            human condition, polished by years of dedication to the arts. From the stage to the page, I strive for
+            authenticity wrapped in refined aesthetics.
+          </p>
+        </div>
+
+        <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up">
+            <span class="text-4xl mb-6 block text-gold-400">01</span>
+            <h3 class="text-2xl font-serif text-white mb-3">Vocal & Audio</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Exploring the sonic landscapes
+              through singing, voice-overs, and audio editing.</p>
+          </div>
+          <div
+            class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up delay-100">
+            <span class="text-4xl mb-6 block text-gold-400">02</span>
+            <h3 class="text-2xl font-serif text-white mb-3">Theatre</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Commanding the stage with
+              dramatic expression and emotional depth.</p>
+          </div>
+          <div
+            class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up delay-200">
+            <span class="text-4xl mb-6 block text-gold-400">03</span>
+            <h3 class="text-2xl font-serif text-white mb-3">Literature</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Critiquing and contributing to
+              feminist and postcolonial discourse.</p>
+          </div>
+          <div
+            class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up delay-300">
+            <span class="text-4xl mb-6 block text-gold-400">04</span>
+            <h3 class="text-2xl font-serif text-white mb-3">Translation</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Bridging cultures through
+              precise and evocative language translation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Works -->
+  <section id="works" class="py-32 bg-black text-white">
+    <div class="container mx-auto px-6">
+      <h2 class="text-center text-xs tracking-super-wide text-gold-400 uppercase mb-4">Selected Projects</h2>
+      <h3 class="text-center text-5xl md:text-6xl font-display mb-24">Curated <span
+          class="italic font-serif">Excellence</span></h3>
+
+      <div class="space-y-32">
+        <!-- Project 1 -->
+        <div class="flex flex-col lg:flex-row gap-12 items-center group">
+          <div class="lg:w-3/5 overflow-hidden relative">
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+            <img src="sd3.jpeg"
+              class="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105"
+              alt="SoundCloud">
+          </div>
+          <div class="lg:w-2/5 space-y-6">
+            <span class="text-gold-400 font-mono text-sm">01 / Audio</span>
+            <h4 class="text-4xl font-serif">SoundCloud Portfolio</h4>
+            <p class="text-gray-400 font-light leading-relaxed">
+              A collection of vocal performances designed to evoke emotion and atmosphere. High-fidelity recordings
+              showcasing range and control.
+            </p>
+            <a href="https://soundcloud.com/" target="_blank"
+              class="inline-block text-xs uppercase tracking-widest border-b border-gold-400 pb-1 hover:text-gold-400 transition-colors nav-link">Listen
+              Now</a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="flex flex-col lg:flex-row-reverse gap-12 items-center group">
+          <div class="lg:w-3/5 overflow-hidden relative">
+            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
+            <img src="h5.jpg"
+              class="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105"
+              alt="KIPROKO">
+          </div>
+          <div class="lg:w-2/5 space-y-6 text-right">
+            <span class="text-gold-400 font-mono text-sm">02 / Theatre</span>
+            <h4 class="text-4xl font-serif">KIPROKO Festival</h4>
+            <p class="text-gray-400 font-light leading-relaxed">
+              Management and performance in the KIPROKO theatre festival. A blend of organizational leadership and
+              artistic expression on stage.
+            </p>
+            <span
+              class="inline-block text-xs uppercase tracking-widest border-b border-gold-400 pb-1 cursor-pointer hover:text-gold-400 transition-colors nav-link">View
+              Details</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Banner -->
+  <section class="h-[60vh] relative bg-fixed bg-cover bg-center" style="background-image: url('sd4.jpg');">
+    <div class="absolute inset-0 bg-black/60 flex items-center justify-center">
+      <h2 class="text-6xl md:text-8xl font-display text-white text-center italic"
+        style="text-shadow: 0 4px 30px rgba(0,0,0,0.5);">Unbound</h2>
+    </div>
+  </section>
+
+  <!-- Journal / Salon (Compact) -->
+  <section id="journal" class="py-24 bg-obsidian-950 border-t border-white/5">
+    <div class="container mx-auto px-6 text-center">
+      <span class="text-gold-400 text-6xl font-serif block mb-8">"</span>
+      <p class="text-2xl md:text-3xl font-light text-white max-w-3xl mx-auto leading-normal font-display">
+        Kyoto in spring — cherry blossoms and calm vibes. <br>
+        <span class="text-gray-600 text-lg mt-4 block font-sans tracking-widest uppercase">The Daily Muse</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-black py-20 border-t border-white/5 relative overflow-hidden">
+    <div class="container mx-auto px-6 relative z-10 flex flex-col items-center">
+      <h2
+        class="text-[10vw] font-display text-white/5 font-bold leading-none select-none pointer-events-none absolute bottom-0">
+        SALMA</h2>
+
+      <div class="flex space-x-8 mb-12">
+        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors nav-link">Instagram</a>
+        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors nav-link">LinkedIn</a>
+        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors nav-link">Email</a>
+      </div>
+
+      <p class="text-gray-600 text-[10px] uppercase tracking-super-wide text-center">
+        &copy; 2025 Salma Derkaoui. All Rights Reserved. <br>
+        Designed with <span class="text-gold-900">♥</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Custom Cursor Logic
+    const cursorDot = document.querySelector('.cursor-dot');
+    const cursorOutline = document.querySelector('.cursor-outline');
+    const links = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('mousemove', (e) => {
+      const posX = e.clientX;
+      const posY = e.clientY;
+
+      // Dot follows instantly
+      cursorDot.style.left = `${posX}px`;
+      cursorDot.style.top = `${posY}px`;
+
+      // Outline follows with slight delay (animation in CSS could handle smooth, but JS is precise)
+      cursorOutline.animate({
+        left: `${posX}px`,
+        top: `${posY}px`
+      }, { duration: 500, fill: "forwards" });
+    });
+
+    links.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        document.body.classList.add('mouse-hover');
+      });
+      link.addEventListener('mouseleave', () => {
+        document.body.classList.remove('mouse-hover');
+      });
+    });
+
+    // GSAP Animations
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Initial Load Animation
+    window.addEventListener('load', () => {
+      const revealImage = document.querySelector('.reveal-image');
+      if (revealImage) revealImage.classList.add('visible');
+
+      const fadeUps = document.querySelectorAll('.fade-up');
+      fadeUps.forEach(d => d.classList.add('visible'));
+    });
+
+    // Scroll Animations
+    const fadeElements = document.querySelectorAll('.fade-up');
+    fadeElements.forEach(el => {
+      // If not already visible from load
+      if (!el.classList.contains('visible')) {
+        gsap.fromTo(el,
+          { opacity: 0, y: 50 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            scrollTrigger: {
+              trigger: el,
+              start: "top 80%",
+            }
+          }
+        );
+      }
+    });
+
+  </script>
+</body>
+
+</html>
