@@ -40,24 +40,48 @@
             'widest': '0.15em',
             'super-wide': '0.25em',
           },
-          height: {
-            'screen-dvh': '100dvh',
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 2s infinite',
+            'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+            'marquee': 'marquee 30s linear infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
           },
-          cursor: {
-            none: 'none',
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            pulseGold: {
+              '0%, 100%': { opacity: '0.4' },
+              '50%': { opacity: '0.8' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 20px rgba(212, 175, 55, 0.1)' },
+              '100%': { boxShadow: '0 0 40px rgba(212, 175, 55, 0.3)' },
+            }
           }
         }
       }
     }
   </script>
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
+      min-height: 100%;
       background-color: #030303;
       color: #f3f3f3;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
     }
@@ -67,46 +91,40 @@
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #333;
+      background: linear-gradient(180deg, #D4AF37, #4A3B0F);
       border-radius: 3px;
     }
 
     ::-webkit-scrollbar-thumb:hover {
-      background: #D4AF37;
+      background: linear-gradient(180deg, #E5C15D, #D4AF37);
     }
 
     .glass-nav {
-      background: rgba(3, 3, 3, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .text-outline {
-      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
-      color: transparent;
-      transition: all 0.5s ease;
-    }
-
-    .group:hover .text-outline {
-      -webkit-text-stroke: 1px #D4AF37;
-      color: rgba(212, 175, 55, 0.1);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      background: rgba(3, 3, 3, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
     }
 
     .reveal-image {
       clip-path: inset(0 100% 0 0);
-      transition: clip-path 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+      transition: clip-path 1.8s cubic-bezier(0.77, 0, 0.175, 1);
     }
 
     .reveal-image.visible {
       clip-path: inset(0 0 0 0);
     }
 
-    /* Custom Cursor */
     .cursor-dot {
       width: 8px;
       height: 8px;
       background-color: #D4AF37;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.8);
     }
 
     .cursor-outline {
@@ -116,32 +134,127 @@
     }
 
     .mouse-hover .cursor-dot {
-      transform: scale(3);
+      transform: scale(4);
       background-color: transparent;
       border: 1px solid #D4AF37;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
     }
 
     .mouse-hover .cursor-outline {
-      transform: scale(0.5);
+      transform: scale(0.3);
       border-color: transparent;
     }
 
-    .fade-up {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 1s ease-out;
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #D4AF37 50%, #ffffff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
     }
 
-    .fade-up.visible {
-      opacity: 1;
-      transform: translateY(0);
+    @keyframes shimmer {
+      0% {
+        background-position: 0% center;
+      }
+
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    .service-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(212, 175, 55, 0.02) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+      transition: left 0.8s ease;
+    }
+
+    .service-card:hover::before {
+      left: 100%;
+    }
+
+    .service-card:hover {
+      box-shadow: 0 0 60px -20px rgba(212, 175, 55, 0.4);
+      transform: translateY(-5px);
+    }
+
+    .hero-gradient {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 175, 55, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(212, 175, 55, 0.08), transparent),
+        linear-gradient(180deg, #030303 0%, #080808 50%, #030303 100%);
+    }
+
+    .floating-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+    }
+
+    .project-image {
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .project-card:hover .project-image {
+      filter: grayscale(0);
+      transform: scale(1.05);
+    }
+
+    .project-card .project-image {
+      filter: grayscale(100%);
+    }
+
+    .magnetic-btn {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .split-text span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+
+    .noise-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .line-reveal {
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .line-reveal.visible {
+      width: 100%;
     }
   </style>
 </head>
 
 <body class="antialiased selection:bg-gold-400/30 selection:text-white cursor-none">
 
-  <!-- Custom Cursor -->
+  <div class="noise-overlay"></div>
+
   <div
     class="cursor-dot fixed pointer-events-none rounded-full z-[100] transition-transform duration-200 hidden md:block top-0 left-0 -translate-x-1/2 -translate-y-1/2">
   </div>
@@ -149,81 +262,99 @@
     class="cursor-outline fixed pointer-events-none rounded-full z-[99] transition-transform duration-300 ease-out hidden md:block top-0 left-0 -translate-x-1/2 -translate-y-1/2">
   </div>
 
-  <!-- Navigation -->
-  <nav
-    class="fixed w-full z-50 top-0 transition-all duration-300 py-6 px-8 flex justify-between items-center glass-nav">
-    <div class="text-xl font-display font-medium tracking-super-wide text-white">SALMA.D</div>
+  <nav id="main-nav" class="glass-nav py-6 px-8 flex justify-between items-center transition-all duration-500">
+    <div class="text-xl font-display font-medium tracking-super-wide text-white nav-link cursor-pointer">SALMA.D</div>
     <div class="hidden md:flex space-x-12 text-xs tracking-super-wide uppercase text-white/70">
-      <a href="#about" class="hover:text-gold-400 transition-colors duration-300 nav-link">About</a>
-      <a href="#works" class="hover:text-gold-400 transition-colors duration-300 nav-link">Works</a>
-      <a href="#journal" class="hover:text-gold-400 transition-colors duration-300 nav-link">Journal</a>
-      <a href="#contact" class="hover:text-gold-400 transition-colors duration-300 nav-link">Contact</a>
+      <a href="#about" class="hover:text-gold-400 transition-all duration-300 nav-link relative group">
+        About
+        <span
+          class="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
+      </a>
+      <a href="#works" class="hover:text-gold-400 transition-all duration-300 nav-link relative group">
+        Works
+        <span
+          class="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
+      </a>
+      <a href="#journal" class="hover:text-gold-400 transition-all duration-300 nav-link relative group">
+        Journal
+        <span
+          class="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
+      </a>
+      <a href="#contact" class="hover:text-gold-400 transition-all duration-300 nav-link relative group">
+        Contact
+        <span
+          class="absolute -bottom-1 left-0 w-0 h-px bg-gold-400 group-hover:w-full transition-all duration-300"></span>
+      </a>
     </div>
-    <!-- Mobile Menu Button (Hamburger) -->
     <button class="md:hidden text-white nav-link group space-y-2">
       <div class="w-8 h-px bg-white group-hover:bg-gold-400 transition-colors"></div>
       <div class="w-6 h-px bg-white ml-auto group-hover:bg-gold-400 transition-colors"></div>
     </button>
   </nav>
 
-  <!-- Hero Section -->
-  <section class="min-h-screen relative flex items-center justify-center overflow-hidden">
-    <!-- Background Gradient -->
-    <div class="absolute inset-0 bg-gradient-to-b from-obsidian-950 via-obsidian-900 to-obsidian-950 z-0"></div>
+  <section class="min-h-screen relative flex items-center justify-center overflow-hidden hero-gradient">
+    <div class="floating-orb w-96 h-96 bg-gold-400/20 top-20 -right-48 animate-float"></div>
+    <div class="floating-orb w-64 h-64 bg-gold-400/10 bottom-20 -left-32 animate-float-delayed"></div>
+    <div class="floating-orb w-48 h-48 bg-white/5 top-1/2 left-1/4 animate-pulse-gold"></div>
 
-    <!-- Main Content Grid -->
     <div class="container mx-auto px-6 relative z-10 w-full mb-10 md:mb-0">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center h-full pt-20">
 
-        <!-- Text Column -->
-        <div class="lg:col-span-5 order-2 lg:order-1 relative">
-          <div class="absolute -left-10 lg:-left-20 top-0 w-px h-32 bg-gradient-to-b from-gold-400 to-transparent">
+        <div class="lg:col-span-5 order-2 lg:order-1 relative hero-text">
+          <div
+            class="absolute -left-10 lg:-left-20 top-0 w-px h-32 bg-gradient-to-b from-gold-400 via-gold-400/50 to-transparent">
           </div>
 
-          <h2 class="text-gold-400 tracking-super-wide uppercase text-xs mb-8 fade-up delay-100">The Portfolio</h2>
-          <h1 class="text-6xl md:text-8xl font-display font-light mb-8 leading-[0.85] text-white fade-up delay-200">
-            Artistry <br />
+          <h2 class="text-gold-400 tracking-super-wide uppercase text-xs mb-8 hero-subtitle opacity-0">The Portfolio
+          </h2>
+          <h1 class="text-6xl md:text-8xl font-display font-light mb-8 leading-[0.85] hero-title">
+            <span class="text-gradient">Artistry</span> <br />
             <span class="italic text-white/50 font-serif">Redefined</span>
           </h1>
 
           <p
-            class="text-lg text-gray-400 font-light max-w-sm leading-relaxed mb-12 fade-up delay-300 border-l border-white/10 pl-6">
+            class="text-lg text-gray-400 font-light max-w-sm leading-relaxed mb-12 hero-desc border-l-2 border-gold-400/30 pl-6 opacity-0">
             Exploring the delicate balance between classical depth and modern sophistication. A revolution in
             expression.
           </p>
 
-          <a href="#works" class="inline-flex items-center space-x-4 group fade-up delay-500 nav-link">
+          <a href="#works"
+            class="magnetic-btn inline-flex items-center gap-4 px-8 py-4 rounded-full bg-white/5 hover:bg-gold-400/10 border border-white/10 hover:border-gold-400/30 transition-all duration-500 group nav-link hero-cta opacity-0">
             <span
-              class="w-12 h-px bg-white/30 group-hover:w-20 group-hover:bg-gold-400 transition-all duration-300"></span>
+              class="w-8 h-px bg-gold-400/50 group-hover:w-12 group-hover:bg-gold-400 transition-all duration-500"></span>
             <span
               class="text-xs uppercase tracking-super-wide text-white group-hover:text-gold-400 transition-colors">Explore
               Works</span>
+            <svg class="w-4 h-4 text-gold-400 transform group-hover:translate-x-1 transition-transform" fill="none"
+              viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
           </a>
         </div>
 
-        <!-- Image Column -->
         <div class="lg:col-span-7 order-1 lg:order-2 relative group">
           <div
             class="absolute inset-0 z-20 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent lg:hidden">
           </div>
 
-          <!-- Main visual with integrated caption -->
-          <div class="w-full relative reveal-image">
-            <!-- Image -->
+          <div class="w-full relative reveal-image hero-image">
+            <div
+              class="absolute -inset-4 bg-gradient-to-r from-gold-400/20 via-transparent to-gold-400/20 rounded-lg blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000">
+            </div>
+
             <img src="dm.jpeg" alt="Salma Derkaoui"
-              class="w-full h-auto object-cover shadow-2xl shadow-gold-900/10 rounded-sm" />
+              class="w-full h-auto object-cover shadow-2xl shadow-gold-900/20 rounded-sm relative z-10" />
 
-            <!-- Decorative Elements -->
-            <div
-              class="absolute -bottom-10 -right-10 w-40 h-40 border border-gold-400/20 rounded-full hidden lg:block animate-spin-slow"
-              style="animation-duration: 20s;"></div>
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 border border-gold-400/20 rounded-full hidden lg:block"
+              style="animation: spin 20s linear infinite;"></div>
+            <div class="absolute -top-10 -left-10 w-24 h-24 border border-white/10 rounded-full hidden lg:block"
+              style="animation: spin 15s linear infinite reverse;"></div>
 
-            <!-- Caption: Absolute but positioned to avoid face (bottom right) -->
             <div
-              class="absolute bottom-6 right-6 z-30 bg-black/40 backdrop-blur-md p-4 border border-white/10 rounded-sm fade-up delay-700 max-w-[200px] text-right">
+              class="hidden md:block absolute bottom-6 right-6 z-30 bg-black/60 backdrop-blur-xl p-5 border border-gold-400/20 rounded-sm max-w-[220px] text-right transform hover:scale-105 transition-transform duration-500">
               <p class="font-serif italic text-lg text-white mb-2 leading-tight">"Elegance is an attitude"</p>
-              <div class="flex items-center justify-end space-x-2">
-                <div class="h-px w-8 bg-gold-400"></div>
+              <div class="flex items-center justify-end space-x-3">
+                <div class="h-px w-10 bg-gradient-to-l from-gold-400 to-transparent"></div>
                 <p class="text-[9px] uppercase tracking-widest text-gold-400">Salma Derkaoui</p>
               </div>
             </div>
@@ -232,164 +363,233 @@
 
       </div>
     </div>
+
+    <div
+      class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 opacity-50 hover:opacity-100 transition-opacity">
+      <span class="text-[10px] uppercase tracking-super-wide text-white/50">Scroll</span>
+      <div class="w-px h-12 bg-gradient-to-b from-gold-400 to-transparent animate-pulse"></div>
+    </div>
   </section>
 
-  <!-- About / Artist Statement -->
+  <section class="py-4 bg-obsidian-950 border-y border-white/5 overflow-hidden">
+    <div class="flex animate-marquee whitespace-nowrap">
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Vocal Artist</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Theatre Performer</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Literary Critic</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Translator</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Storyteller</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Vocal Artist</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Theatre Performer</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Literary Critic</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Translator</span>
+      <span class="mx-4 text-gold-400">✦</span>
+      <span class="mx-8 text-xs tracking-super-wide text-white/30 uppercase">Storyteller</span>
+      <span class="mx-4 text-gold-400">✦</span>
+    </div>
+  </section>
+
   <section id="about" class="py-32 bg-obsidian-950 relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-1/3 h-full bg-gold-400/5 blur-[100px] pointer-events-none"></div>
+    <div
+      class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-gold-400/5 to-transparent blur-[100px] pointer-events-none">
+    </div>
+    <div
+      class="absolute bottom-0 left-0 w-1/3 h-1/2 bg-gradient-to-t from-gold-400/3 to-transparent blur-[80px] pointer-events-none">
+    </div>
 
     <div class="container mx-auto px-6 relative z-10">
       <div class="flex flex-col lg:flex-row gap-20">
-        <div class="lg:w-1/3">
-          <h2 class="text-6xl font-display text-white mb-6">The <span class="italic text-gold-400">Muse</span></h2>
-          <div class="w-full h-px bg-white/10 mb-8"></div>
-          <p class="text-gray-400 font-light leading-loose text-justify">
+        <div class="lg:w-1/3 about-text">
+          <h2 class="text-6xl font-display text-white mb-6 section-heading">The <span
+              class="italic text-gold-400">Muse</span></h2>
+          <div class="w-full h-px bg-gradient-to-r from-gold-400/50 to-transparent mb-8 line-reveal"></div>
+          <p class="text-gray-400 font-light leading-loose text-justify text-[1.05rem]">
             I am a storyteller weaving narratives through voice, text, and performance. My work is an exploration of the
             human condition, polished by years of dedication to the arts. From the stage to the page, I strive for
             authenticity wrapped in refined aesthetics.
           </p>
         </div>
 
-        <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up">
-            <span class="text-4xl mb-6 block text-gold-400">01</span>
-            <h3 class="text-2xl font-serif text-white mb-3">Vocal & Audio</h3>
-            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Exploring the sonic landscapes
-              through singing, voice-overs, and audio editing.</p>
+        <div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div
+            class="service-card p-8 border border-white/5 hover:border-gold-400/30 transition-all duration-500 group rounded-sm">
+            <span class="text-5xl mb-6 block text-gold-400/80 font-display">01</span>
+            <h3 class="text-2xl font-serif text-white mb-3 group-hover:text-gold-300 transition-colors">Vocal & Audio
+            </h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors leading-relaxed">Exploring the
+              sonic landscapes through singing, voice-overs, and audio editing.</p>
           </div>
           <div
-            class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up delay-100">
-            <span class="text-4xl mb-6 block text-gold-400">02</span>
-            <h3 class="text-2xl font-serif text-white mb-3">Theatre</h3>
-            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Commanding the stage with
-              dramatic expression and emotional depth.</p>
+            class="service-card p-8 border border-white/5 hover:border-gold-400/30 transition-all duration-500 group rounded-sm">
+            <span class="text-5xl mb-6 block text-gold-400/80 font-display">02</span>
+            <h3 class="text-2xl font-serif text-white mb-3 group-hover:text-gold-300 transition-colors">Theatre</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors leading-relaxed">Commanding the
+              stage with dramatic expression and emotional depth.</p>
           </div>
           <div
-            class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up delay-200">
-            <span class="text-4xl mb-6 block text-gold-400">03</span>
-            <h3 class="text-2xl font-serif text-white mb-3">Literature</h3>
-            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Critiquing and contributing to
-              feminist and postcolonial discourse.</p>
+            class="service-card p-8 border border-white/5 hover:border-gold-400/30 transition-all duration-500 group rounded-sm">
+            <span class="text-5xl mb-6 block text-gold-400/80 font-display">03</span>
+            <h3 class="text-2xl font-serif text-white mb-3 group-hover:text-gold-300 transition-colors">Literature</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors leading-relaxed">Critiquing and
+              contributing to feminist and postcolonial discourse.</p>
           </div>
           <div
-            class="p-8 border border-white/5 hover:border-gold-400/30 transition-colors duration-500 group fade-up delay-300">
-            <span class="text-4xl mb-6 block text-gold-400">04</span>
-            <h3 class="text-2xl font-serif text-white mb-3">Translation</h3>
-            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors">Bridging cultures through
-              precise and evocative language translation.</p>
+            class="service-card p-8 border border-white/5 hover:border-gold-400/30 transition-all duration-500 group rounded-sm">
+            <span class="text-5xl mb-6 block text-gold-400/80 font-display">04</span>
+            <h3 class="text-2xl font-serif text-white mb-3 group-hover:text-gold-300 transition-colors">Translation</h3>
+            <p class="text-sm text-gray-500 group-hover:text-gray-400 transition-colors leading-relaxed">Bridging
+              cultures through precise and evocative language translation.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Curated Works -->
-  <section id="works" class="py-32 bg-black text-white">
+  <section id="works" class="py-32 bg-black text-white relative">
     <div class="container mx-auto px-6">
       <h2 class="text-center text-xs tracking-super-wide text-gold-400 uppercase mb-4">Selected Projects</h2>
-      <h3 class="text-center text-5xl md:text-6xl font-display mb-24">Curated <span
-          class="italic font-serif">Excellence</span></h3>
+      <h3 class="text-center text-5xl md:text-7xl font-display mb-24 works-title">Curated <span
+          class="italic font-serif text-gradient">Excellence</span></h3>
 
       <div class="space-y-32">
-        <!-- Project 1 -->
-        <div class="flex flex-col lg:flex-row gap-12 items-center group">
-          <div class="lg:w-3/5 overflow-hidden relative">
-            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
-            <img src="sd3.jpeg"
-              class="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105"
-              alt="SoundCloud">
+        <div class="project-card flex flex-col lg:flex-row gap-12 items-center group">
+          <div class="lg:w-3/5 overflow-hidden relative rounded-sm">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <img src="sd3.jpeg" class="project-image w-full h-auto object-cover" alt="SoundCloud">
           </div>
           <div class="lg:w-2/5 space-y-6">
-            <span class="text-gold-400 font-mono text-sm">01 / Audio</span>
-            <h4 class="text-4xl font-serif">SoundCloud Portfolio</h4>
-            <p class="text-gray-400 font-light leading-relaxed">
+            <span class="text-gold-400 font-mono text-sm tracking-wider">01 / Audio</span>
+            <h4 class="text-4xl md:text-5xl font-serif">SoundCloud Portfolio</h4>
+            <p class="text-gray-400 font-light leading-relaxed text-[1.05rem]">
               A collection of vocal performances designed to evoke emotion and atmosphere. High-fidelity recordings
               showcasing range and control.
             </p>
             <a href="https://soundcloud.com/" target="_blank"
-              class="inline-block text-xs uppercase tracking-widest border-b border-gold-400 pb-1 hover:text-gold-400 transition-colors nav-link">Listen
-              Now</a>
+              class="magnetic-btn inline-flex items-center gap-3 text-xs uppercase tracking-widest text-white hover:text-gold-400 transition-colors nav-link group/btn">
+              <span>Listen Now</span>
+              <svg class="w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+              <span
+                class="h-px flex-1 max-w-[60px] bg-gold-400/30 group-hover/btn:bg-gold-400 transition-colors"></span>
+            </a>
           </div>
         </div>
 
-        <!-- Project 2 -->
-        <div class="flex flex-col lg:flex-row-reverse gap-12 items-center group">
-          <div class="lg:w-3/5 overflow-hidden relative">
-            <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors z-10"></div>
-            <img src="h5.jpg"
-              class="w-full h-auto object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105"
-              alt="KIPROKO">
+        <div class="project-card flex flex-col lg:flex-row-reverse gap-12 items-center group">
+          <div class="lg:w-3/5 overflow-hidden relative rounded-sm">
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+            </div>
+            <img src="h5.jpg" class="project-image w-full h-auto object-cover" alt="KIPROKO">
           </div>
-          <div class="lg:w-2/5 space-y-6 text-right">
-            <span class="text-gold-400 font-mono text-sm">02 / Theatre</span>
-            <h4 class="text-4xl font-serif">KIPROKO Festival</h4>
-            <p class="text-gray-400 font-light leading-relaxed">
+          <div class="lg:w-2/5 space-y-6 lg:text-right">
+            <span class="text-gold-400 font-mono text-sm tracking-wider">02 / Theatre</span>
+            <h4 class="text-4xl md:text-5xl font-serif">KIPROKO Festival</h4>
+            <p class="text-gray-400 font-light leading-relaxed text-[1.05rem]">
               Management and performance in the KIPROKO theatre festival. A blend of organizational leadership and
               artistic expression on stage.
             </p>
             <span
-              class="inline-block text-xs uppercase tracking-widest border-b border-gold-400 pb-1 cursor-pointer hover:text-gold-400 transition-colors nav-link">View
-              Details</span>
+              class="magnetic-btn inline-flex items-center gap-3 text-xs uppercase tracking-widest cursor-pointer text-white hover:text-gold-400 transition-colors nav-link group/btn lg:flex-row-reverse">
+              <span>View Details</span>
+              <svg class="w-4 h-4 transform group-hover/btn:-translate-x-1 transition-transform lg:rotate-180"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+              <span
+                class="h-px flex-1 max-w-[60px] bg-gold-400/30 group-hover/btn:bg-gold-400 transition-colors"></span>
+            </span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Image Banner -->
-  <section class="h-[60vh] relative bg-fixed bg-cover bg-center" style="background-image: url('sd4.jpg');">
-    <div class="absolute inset-0 bg-black/60 flex items-center justify-center">
-      <h2 class="text-6xl md:text-8xl font-display text-white text-center italic"
-        style="text-shadow: 0 4px 30px rgba(0,0,0,0.5);">Unbound</h2>
+  <section class="relative w-full">
+    <img src="sd4.jpg" alt="Unbound" class="w-full h-auto block" />
+    <div class="absolute inset-0 bg-black/60"></div>
+    <div class="absolute inset-0 flex items-center justify-center z-10">
+      <div class="text-center px-6">
+        <h2 class="text-5xl md:text-7xl lg:text-9xl font-display text-white italic"
+          style="text-shadow: 0 4px 60px rgba(212,175,55,0.3);">Unbound</h2>
+        <div class="mt-4 md:mt-8 flex items-center justify-center gap-4">
+          <div class="w-8 md:w-16 h-px bg-gradient-to-r from-transparent to-gold-400"></div>
+          <span class="text-gold-400 text-[10px] md:text-xs tracking-super-wide uppercase">Creative Freedom</span>
+          <div class="w-8 md:w-16 h-px bg-gradient-to-l from-transparent to-gold-400"></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Journal / Salon (Compact) -->
-  <section id="journal" class="py-24 bg-obsidian-950 border-t border-white/5">
-    <div class="container mx-auto px-6 text-center">
-      <span class="text-gold-400 text-6xl font-serif block mb-8">"</span>
-      <p class="text-2xl md:text-3xl font-light text-white max-w-3xl mx-auto leading-normal font-display">
-        Kyoto in spring — cherry blossoms and calm vibes. <br>
-        <span class="text-gray-600 text-lg mt-4 block font-sans tracking-widest uppercase">The Daily Muse</span>
+  <section id="journal" class="py-32 bg-obsidian-950 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-gold-400/3 via-transparent to-transparent pointer-events-none">
+    </div>
+    <div class="container mx-auto px-6 text-center relative z-10">
+      <span class="text-gold-400 text-8xl font-serif block mb-8 animate-pulse-gold">"</span>
+      <p class="text-3xl md:text-4xl font-light text-white max-w-3xl mx-auto leading-relaxed font-display journal-text">
+        Kyoto in spring — cherry blossoms and calm vibes.
       </p>
+      <div class="mt-10 flex items-center justify-center gap-6">
+        <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent"></div>
+        <span class="text-gray-500 text-xs tracking-super-wide uppercase">The Daily Muse</span>
+        <div class="w-20 h-px bg-gradient-to-r from-transparent via-gold-400/50 to-transparent"></div>
+      </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer id="contact" class="bg-black py-20 border-t border-white/5 relative overflow-hidden">
+  <footer id="contact" class="bg-black py-24 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-gold-400/5 to-transparent pointer-events-none"></div>
     <div class="container mx-auto px-6 relative z-10 flex flex-col items-center">
       <h2
-        class="text-[10vw] font-display text-white/5 font-bold leading-none select-none pointer-events-none absolute bottom-0">
-        SALMA</h2>
+        class="text-[12vw] font-display text-white/[0.02] font-bold leading-none select-none pointer-events-none absolute bottom-0 whitespace-nowrap">
+        SALMA DERKAOUI</h2>
 
-      <div class="flex space-x-8 mb-12">
-        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors nav-link">Instagram</a>
-        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors nav-link">LinkedIn</a>
-        <a href="#" class="text-gray-400 hover:text-gold-400 transition-colors nav-link">Email</a>
+      <div class="mb-8">
+        <span class="text-xs tracking-super-wide text-gold-400 uppercase">Let's Connect</span>
       </div>
+
+      <div class="flex space-x-10 mb-12">
+        <a href="#"
+          class="text-gray-400 hover:text-gold-400 transition-all duration-300 nav-link text-sm tracking-wider hover:-translate-y-1 inline-block">Instagram</a>
+        <a href="#"
+          class="text-gray-400 hover:text-gold-400 transition-all duration-300 nav-link text-sm tracking-wider hover:-translate-y-1 inline-block">LinkedIn</a>
+        <a href="#"
+          class="text-gray-400 hover:text-gold-400 transition-all duration-300 nav-link text-sm tracking-wider hover:-translate-y-1 inline-block">Email</a>
+      </div>
+
+      <div class="w-32 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mb-8"></div>
 
       <p class="text-gray-600 text-[10px] uppercase tracking-super-wide text-center">
         &copy; 2025 Salma Derkaoui. All Rights Reserved. <br>
-        Designed with <span class="text-gold-900">♥</span>
+        <span class="text-gold-900">Crafted with passion</span>
       </p>
     </div>
   </footer>
 
   <script>
-    // Custom Cursor Logic
     const cursorDot = document.querySelector('.cursor-dot');
     const cursorOutline = document.querySelector('.cursor-outline');
     const links = document.querySelectorAll('.nav-link');
+    const magneticBtns = document.querySelectorAll('.magnetic-btn');
 
     window.addEventListener('mousemove', (e) => {
       const posX = e.clientX;
       const posY = e.clientY;
 
-      // Dot follows instantly
       cursorDot.style.left = `${posX}px`;
       cursorDot.style.top = `${posY}px`;
 
-      // Outline follows with slight delay (animation in CSS could handle smooth, but JS is precise)
       cursorOutline.animate({
         left: `${posX}px`,
         top: `${posY}px`
@@ -397,46 +597,114 @@
     });
 
     links.forEach(link => {
-      link.addEventListener('mouseenter', () => {
-        document.body.classList.add('mouse-hover');
+      link.addEventListener('mouseenter', () => document.body.classList.add('mouse-hover'));
+      link.addEventListener('mouseleave', () => document.body.classList.remove('mouse-hover'));
+    });
+
+    magneticBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
       });
-      link.addEventListener('mouseleave', () => {
-        document.body.classList.remove('mouse-hover');
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
       });
     });
 
-    // GSAP Animations
     gsap.registerPlugin(ScrollTrigger);
 
-    // Initial Load Animation
     window.addEventListener('load', () => {
+      const tl = gsap.timeline();
+
+      tl.to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
+        .to('.hero-title', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.4')
+        .to('.hero-desc', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.6')
+        .to('.hero-cta', { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, '-=0.4');
+
+      gsap.set('.hero-subtitle, .hero-title, .hero-desc, .hero-cta', { y: 40 });
+
       const revealImage = document.querySelector('.reveal-image');
-      if (revealImage) revealImage.classList.add('visible');
-
-      const fadeUps = document.querySelectorAll('.fade-up');
-      fadeUps.forEach(d => d.classList.add('visible'));
-    });
-
-    // Scroll Animations
-    const fadeElements = document.querySelectorAll('.fade-up');
-    fadeElements.forEach(el => {
-      // If not already visible from load
-      if (!el.classList.contains('visible')) {
-        gsap.fromTo(el,
-          { opacity: 0, y: 50 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1,
-            scrollTrigger: {
-              trigger: el,
-              start: "top 80%",
-            }
-          }
-        );
+      if (revealImage) {
+        setTimeout(() => revealImage.classList.add('visible'), 300);
       }
     });
 
+    gsap.to('.hero-image', {
+      yPercent: 10,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero-gradient',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1
+      }
+    });
+
+    gsap.utils.toArray('.service-card').forEach((card, i) => {
+      gsap.from(card, {
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        delay: i * 0.1,
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%',
+        }
+      });
+    });
+
+    gsap.utils.toArray('.project-card').forEach(card => {
+      gsap.from(card, {
+        opacity: 0,
+        y: 80,
+        duration: 1,
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 80%',
+        }
+      });
+    });
+
+
+    gsap.from('.section-heading', {
+      letterSpacing: '0.5em',
+      opacity: 0,
+      duration: 1,
+      scrollTrigger: {
+        trigger: '.section-heading',
+        start: 'top 80%'
+      }
+    });
+
+    gsap.utils.toArray('.line-reveal').forEach(line => {
+      ScrollTrigger.create({
+        trigger: line,
+        start: 'top 80%',
+        onEnter: () => line.classList.add('visible')
+      });
+    });
+
+    gsap.from('.journal-text', {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      scrollTrigger: {
+        trigger: '.journal-text',
+        start: 'top 80%'
+      }
+    });
+
+    gsap.from('.works-title', {
+      opacity: 0,
+      y: 60,
+      duration: 1,
+      scrollTrigger: {
+        trigger: '.works-title',
+        start: 'top 80%'
+      }
+    });
   </script>
 </body>
 
